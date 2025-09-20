@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM Tasks</title>
+<style>
+    body {
+        background-color: #f0f2f5; 
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        color: #333;
+        font-family: Arial, sans-serif;
+        background-image: url('https://images.saymedia-content.com/.image/t_share/MTkyOTkyMzE2OTQ3MjQ0MjUz/website-background-templates.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    h2 {
+        color: brown;
+        font-size: 70px;
+        margin: 20px 0 10px 0;
+        text-align: center;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 10px 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    button:nth-of-type(1) { 
+        background-color: #0d6efd;
+        color: white;
+    }
+
+    button:nth-of-type(2) { 
+        background-color: #198754;
+        color: white;
+    }
+
+    button:nth-of-type(3) { 
+        background-color: #dc3545;
+        color: white;
+    }
+
+    button li button { 
+        background-color: #f0ad4e;
+        padding: 5px 10px;
+        font-size: 14px;
+    }
+
+    button li button:hover {
+        background-color: #ec971f;
+    } 
+
+    input[type="text"] {
+        padding: 12px 15px;
+        width: 250px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.2);
+        outline: none;  
+    } 
+
+    ul {
+        padding: 0;
+        margin-top: 20px;
+        width: 100%;
+        max-width: 350px;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        font-size: 16px;
+    }  
+</style>
+</head>
+<body>
+
+<script>
+    // === Change Text & Style ===
+    const heading = document.createElement('h2');
+    heading.textContent = "Change Text & Style";
+    heading.style.color = "brown";
+    document.body.appendChild(heading);
+
+    const para = document.createElement('p');
+    para.textContent = "Hello World !";
+    document.body.appendChild(para);
+
+    const changebtn = document.createElement('button');
+    changebtn.textContent = "Change Text";
+    document.body.append(changebtn);
+
+    changebtn.addEventListener("click", () => {
+        para.textContent = "Hello, JavaScript DOM!";
+        para.style.color = "blue";
+        para.style.fontSize = "20px";
+    });
+
+    document.body.appendChild(document.createElement("hr"));
+
+    // === My List ===
+    const heading1 = document.createElement("h2");
+    heading1.textContent = "My List";
+    document.body.appendChild(heading1);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Enter item";
+    document.body.appendChild(input);
+
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "Add Item";
+    document.body.appendChild(addBtn);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.textContent = "Clear All";
+    document.body.appendChild(clearBtn);
+
+    const ul = document.createElement("ul");
+    document.body.appendChild(ul);
+
+    function addItem() {
+        let itemText = input.value.trim();
+        if (itemText === "") {
+            alert("Please enter an item!");
+            return;
+        }
+        const li = document.createElement("li");
+        li.textContent = itemText + " ";
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => li.remove());
+
+        li.appendChild(removeBtn);
+        ul.appendChild(li);
+        input.value = "";
+    }
+
+    addBtn.addEventListener("click", addItem);
+    clearBtn.addEventListener("click", () => ul.innerHTML = "");
+</script>
+
+</body>
+</html>

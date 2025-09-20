@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+    background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgICggICAgIBwcHBwoHBwcHCA8ICQcKFREWFhURExMYHSggGBolGxMTITEhJSkrLi4uFx8zODMsNygtLisBCgoKDQ0NDg0PDysZFRkrNy0tKysrLS0rLS03KysrKysrNy0rKy0tKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAKMBNgMBIgACEQEDEQH/xAAYAAEBAQEBAAAAAAAAAAAAAAAAAQIDB//EABkQAQEBAQEBAAAAAAAAAAAAAAARARICIf/EABkBAQEBAQEBAAAAAAAAAAAAAAABAgMFBP/EABgRAQEBAQEAAAAAAAAAAAAAAAARARIC/9oADAMBAAIRAxEAPwD1aGYo+15sQUEiCgsSDQKwLqKhqNIJuCGggAAosFiRcxRKsBYQqwFWIsZVYQrUQUCIjQEZFiCbgArIigIRQGYKAAsBBVzBYkI1BKsZg0gRnUaRWWTV0VNZFhBAFAxRrMRrMTFXMajNazGIuY0CxIRoFiCiLEhuKCxmDRCkZRuM7is7jKNRIqRBQSILCCRBYCwg3yueUrfDGYuY3ysSryxEjcQpGBuJuLU3GIRYKzGdxnW9xItTcYGoQSIuYuY1mFXMTMaixWa3nlIqkRYg1CJVjKrCFWIRoCMwjUCjMI0QGYkbBNc4jpuMxakYg1uIqRAhFQAB25WLBzdkFMEZibjcSAxCNpFSMRI3uJCkY3EjpCLU5c+V5bhCnLOYuYrWYlXMZixrFFZg0IrI1CBGVigEIAIL8BEFiAIqCaAKibjMbAYjMdIkWkYirApHUUYdKgqDKiVKC/EBQIsAIRRBmEaQEgoKAALmI1gpCAikSKKjIuoIAKKkFREZ1qoogCsgKKgogkGvgUCs1Qq1ACgihQAFVMVFABRFATFADDRcFTMUEUAAFARIoqJuI1rIaAKymgAgKIAAAAACsAjTm1VxhUK0JmrRVEpiLilAaXFZq4gACgAAArWBgiqIoAIABuiCJuioqBREAVEAVBREVQAAAcwGnMABRFFXGmfKo1igiKqsrgqiAKJQFARpc1WVwVQogAii6ybtBBFRWRAECpUVmrVrIDQytAq1lKItEqKVQBAAQAFXNazWGs1FzVEUaFxAVRKIqgAAAuCYtRaBUCqrJQqpSpVQBKrO6tZ1N1KsTdVWaDKggKVAVaibqLEWqxRYjdKiolAEWqIAogKrVZKK1mm6zSpFq1ayLCt0Zq1FqqgCiG6hVSs7qb6WFb3UrnvpOlidOlSsUqxK3UZpSJV3Ss1KsSq1msLQrVGaUK0m6lTSFWoCs0E3QG2gZBMUDAAaAEUAAABcAFAAVQRTUQBPTOg1jGs6gNIoAAAiACgAKAAAIagCIAI//9k=');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+        h1{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gallery-container{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    justify-content: center;
+    
+}
+
+.thumbnails{
+    display:flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+
+}
+
+
+.thumbnails img{
+    width:100px;
+    height:150px;
+    object-fit: cover;
+    cursor: pointer;
+    margin:5px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.thumbnails img:hover{
+    border-color: #333;
+    transform: scale(1.05);
+}
+
+.large-image{
+    width:500px;
+    height: 350px;
+    border:2px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.large-image img{
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 5px;
+    justify-content: center;
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+    
+    <section class="gallery-container">
+    <h1>Image Gallery</h1>
+        <div class="thumbnails">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQemkcRd2sdufEET6tF_xUVLRK4fmdPkkC4Lw&s" alt="Image 1" data-large="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQemkcRd2sdufEET6tF_xUVLRK4fmdPkkC4Lw&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3n-wibvsVtFtQ1CFdjjNOxK-0088QFZrgcnjHgCIFIHrFFmxnOFI4l6tLbEI5oygcu20&usqp=CAU" alt="Image 2" data-large="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3n-wibvsVtFtQ1CFdjjNOxK-0088QFZrgcnjHgCIFIHrFFmxnOFI4l6tLbEI5oygcu20&usqp=CAU">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkngT2jXL3e1gZ_auqqocfthHNIUyp9xE1WJY2-tDOCNWikN7DfsUT_cqXSJxsoeZMC9s&usqp=CAU" alt="Image 3" data-large="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkngT2jXL3e1gZ_auqqocfthHNIUyp9xE1WJY2-tDOCNWikN7DfsUT_cqXSJxsoeZMC9s&usqp=CAU">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQctI-6WmtL7f9vc1r6jU9zQUwcfUFYV1g9sg&s" alt="Image 4" data-large="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQctI-6WmtL7f9vc1r6jU9zQUwcfUFYV1g9sg&s">
+            <img src="https://www.hdwallpapers.in/thumbs/2021/landscape_view_of_white_covered_mountains_green_yellow_trees_forest_slope_in_blue_sky_background_hd_nature-t1.jpg" alt="Image 5" data-large="https://www.hdwallpapers.in/thumbs/2021/landscape_view_of_white_covered_mountains_green_yellow_trees_forest_slope_in_blue_sky_background_hd_nature-t1.jpg">
+
+
+        </div>
+        <div class="large-image" id="largeImageContainer">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/047/072/816/small/two-birds-on-a-branch-gazing-at-each-other-in-a-natural-setting-photo.jpeg" alt="Large Image" id="largeImage">
+
+        </div>
+   </section>
+   <script>
+    const largeImage = document.getElementById("largeImage");
+const thumbnailsContainer = document.querySelector(".thumbnails");
+const btn1 = document.querySelector("#bt");
+
+thumbnailsContainer.addEventListener("mouseover",(event)=>{
+    if(event.target.tagName === "IMG"){
+        const largeSrc = event.target.getAttribute("data-large");
+        largeImage.src = largeSrc;
+    }
+});
+
+thumbnailsContainer.addEventListener("click", (event)=>{
+    if(event.target.tagName==="IMG"){
+        console.log(`You clicked on: ${event.target.alt}`);
+    }
+
+});
+
+btn1.addEventListener("click", ()=>{
+    window.location.href = "fetch.html";
+});
+
+   </script>
+</body>
+</html>

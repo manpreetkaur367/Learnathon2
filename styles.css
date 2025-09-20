@@ -1,0 +1,211 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body and background */
+body{
+    font-family: Arial,  sans-serif;
+    margin: 20px;
+    background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+    background-image: url('https://img.freepik.com/free-vector/background-realistic-abstract-technology-particle_23-2148431735.jpg?semt=ais_incoming&w=740&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding:20px;
+}
+
+h1{
+    text-align: center;
+    color: white;
+    font-size: 70px;
+}
+
+/* Sections center like form */
+section#grade-calculator,
+section#employee-manager {
+    max-width: 700px;           /* Form width */
+    margin: 50px auto;          /* Center horizontally + vertical spacing */
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background-color: #ffffff;
+}
+
+/* Headings */
+h2{
+    color:#2a52be;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+/* Inputs center and style */
+input[type="number"],
+section#employee-manager input {
+    margin: 10px auto;
+    padding:8px 10px;
+    width:150px;
+    border-radius: 6px;
+    border:1px solid #ccc;
+    outline: none;
+    font-size:15px;
+    display: block;
+}
+
+input[type="number"]:focus{
+    border-color: #2a52be;
+    box-shadow: 0 0 5px rgba(42, 82, 190, 0.3);
+}
+
+/* Buttons center and style */
+button{
+    display: block;
+    margin: 10px auto;
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: none;
+    background-color: #2a52be;
+    color:#fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover{
+    background-color: #1e3d7b;
+    transform: translateY(-2px);
+}
+
+/* Paragraph results */
+p{
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Result text for sections */
+#result, #emResult {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    input[type="number"]{
+        width:100px;
+        font-size: 12px;
+    }
+    button{
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Background video */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+/* Navbar container */
+.navbar {
+    list-style: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+/* Navbar links */
+.navbar li {
+    margin-left: 20px;
+    position: relative; /* for popup */
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.navbar a:hover {
+    background: #ff9800;
+    transform: scale(1.1);
+}
+
+/* Dropdown / Popup */
+.navbar li .dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #444;
+    min-width: 150px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+
+/* Dropdown links */
+.navbar li .dropdown a {
+    display: block;
+    padding: 10px;
+    color: white;
+    background: #444;
+    transition: all 0.3s ease;
+}
+
+.navbar li .dropdown a:hover {
+    background: #ff9800;
+    transform: scale(1.05);
+}
+
+/* Show dropdown on hover */
+.navbar li:hover .dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive Navbar */
+@media (max-width: 600px){
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        top: 10px;
+        right: 10px;
+    }
+    .navbar li {
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+}
